@@ -20,6 +20,10 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # Stay on the Node LTS line; odd-numbered releases never become LTS.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
     groups:
       docker-minor-and-patch:
