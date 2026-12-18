@@ -103,7 +103,13 @@ async function handleWebhook(req, res) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  let url;
+  try {
+    url = new URL(req.url, 'http://localhost');
+  } catch {
+    send(res, 400, { error: 'invalid request URL' });
+    return;
+  }
 
   if (req.method === 'GET' && url.pathname === '/') {
     send(res, 200, homepage(), 'text/html; charset=utf-8');
